@@ -104,7 +104,7 @@ export default function ConnectionsFilterPopover({
               onMouseLeave={handleButtonMouseLeave}
               active={open}
               aria-label="Filter connections"
-              ref={ref}
+              ref={ref as React.Ref<HTMLButtonElement>}
               disabled={disabled}
             >
               <Icon glyph="Filter" />

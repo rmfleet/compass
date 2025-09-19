@@ -9,8 +9,10 @@
   "shortcutFolderName": "MongoDB",
   "license": "SSPL",
   "scripts": {
-    "bootstrap": "npm install && lerna run bootstrap --stream",
+    "prebootstrap": "node scripts/check-node-version.js",
+    "bootstrap": "npm install && lerna run bootstrap --ZZstream",
     "postbootstrap": "npm run compile --workspace=@mongodb-js/testing-library-compass",
+    "prebootstrap-ci": "node scripts/check-node-version.js",
     "bootstrap-ci": "npm ci && lerna run bootstrap",
     "postbootstrap-ci": "npm run postbootstrap",
     "precheck": "npm run depcheck && npm run check-logids && npm run check-leafygreen-dependency-usage",
@@ -32,6 +34,7 @@
     "package-compass": "npm run package-compass --workspace=mongodb-compass --",
     "package-compass-debug": "npm run package-compass-debug --workspace=mongodb-compass --",
     "package-compass-nocompile": "npm run package-compass-nocompile --workspace=mongodb-compass --",
+    "prestart": "node scripts/check-node-version.js",
     "start": "npm run start --workspace=mongodb-compass",
     "start-web": "npm run start --workspace=@mongodb-js/compass-web",
     "test": "lerna run test --concurrency 1 --stream",
@@ -132,5 +135,9 @@
     "@leafygreen-ui/text-area": "^10.0.2",
     "@leafygreen-ui/card": "^12.0.2",
     "@leafygreen-ui/logo": "^10.0.2"
+  },
+  "dependencies": {
+    "@react-leaflet/core": "^3.0.0",
+    "v20": "^0.1.0"
   }
 }

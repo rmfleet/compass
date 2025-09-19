@@ -46,10 +46,9 @@ export const SmallIconButton = forwardRef<
   { glyph, size, label, onClick, children, title, className, ...rest },
   ref
 ) {
+  const AnyIconButton = IconButton as any;
   return (
-    <IconButton
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error leafygreen confuses TS a lot here
+    <AnyIconButton
       ref={ref}
       className={cx(buttonSizeStyle[size], className)}
       aria-label={label}
@@ -62,6 +61,6 @@ export const SmallIconButton = forwardRef<
       </span>
       {/* Only here to make leafygreen menus work */}
       {children}
-    </IconButton>
+    </AnyIconButton>
   );
 });

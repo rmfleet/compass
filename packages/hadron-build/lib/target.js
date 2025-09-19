@@ -84,6 +84,7 @@ const supportedPlatforms = [
   { platform: 'darwin', arch: 'x64' },
   { platform: 'linux', arch: 'x64' },
   { platform: 'win32', arch: 'x64' },
+  { platform: 'linux', arch: 'arm64' },
 ];
 
 const supportedDistributions = [
@@ -669,7 +670,16 @@ class Target {
     });
 
     const debianVersion = this.version;
-    const debianArch = this.arch === 'x64' ? 'amd64' : 'i386';
+    const debianArch = (() => {
+      switch (this.arch) {
+        case 'x64':
+          return 'amd64';
+        case 'arm64':
+          return 'arm64';
+        default:
+          return 'i386';
+      }
+    })();
     const debianSection = _.get(platformSettings, 'deb_section');
     this.linux_deb_filename = `${this.slug}_${debianVersion}_${debianArch}.deb`;
     this.linux_tar_filename = `${this.slug}-${this.version}-${this.platform}-${this.arch}.tar.gz`;
@@ -682,7 +692,16 @@ class Target {
       this.semver.patch,
     ].join('.');
     const rhelRevision = this.semver.prerelease.join('.') || '1';
-    const rhelArch = this.arch === 'x64' ? 'x86_64' : 'i386';
+    const rhelArch = (() => {
+      switch (this.arch) {
+        case 'x64':
+          return 'x86_64';
+        case 'arm64':
+          return 'aarch64';
+        default:
+          return 'i386';
+      }
+    })();
     const rhelCategories = _.get(platformSettings, 'rpm_categories');
     this.linux_rpm_filename = `${this.slug}-${this.version}.${rhelArch}.rpm`;
     this.rhel_tar_filename = `${this.slug}-${this.version}-rhel-${this.arch}.tar.gz`;

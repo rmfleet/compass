@@ -2,7 +2,35 @@
 
 ## Getting Started
 
-You'll need node `^22` and npm `^10` installed on your machine to work with the repository locally.
+You'll need node `^22.15.1` and npm `^10` installed on your machine to work with the repository locally.
+
+### Node.js Version Management
+
+This repository includes an `.nvmrc` file to ensure all developers use the same Node.js version. There are several ways to ensure you're using the correct version:
+
+#### Option 1: Automatic with nvm (Recommended)
+
+If you use nvm, run `nvm use` in the repository root to automatically switch to the correct Node version:
+
+```bash
+cd compass
+nvm use  # Automatically reads .nvmrc and switches to the required version
+```
+
+#### Option 2: Development Environment Setup Script
+
+Run our setup script that checks and configures your environment:
+
+```bash
+./scripts/setup-dev-env.sh
+```
+
+#### Option 3: Built-in Version Checking
+
+The main npm scripts (bootstrap, start) now automatically check your Node.js version and will display helpful error messages if you're using an incompatible version.
+
+### Building the Project
+
 After your environment is ready, navigate to the repository and run `npm run bootstrap`, this will install dependencies and will compile all packages.
 
 After bootstrap is finished, you should be able to run `npm run start` and see Compass application running locally. Alternatively you can start a web version of the app by running `npm run start-web`.
@@ -85,6 +113,28 @@ To speed up the process you might want to disable creating installer for the app
 ```sh
 HADRON_SKIP_INSTALLER=true npm run package-compass
 ```
+
+#### Quick Package Build (Recommended for Development)
+
+If you've already compiled the code or want to skip compilation issues, use the no-compile option:
+
+```sh
+HADRON_DISTRIBUTION='compass' npm run package-compass-nocompile
+```
+
+#### System Dependencies for Linux
+
+On Linux systems, you may need to install additional system dependencies for native modules:
+
+```sh
+# Ubuntu/Debian:
+sudo apt-get install pkg-config libsecret-1-dev libkrb5-dev
+
+# RHEL/CentOS/Fedora:
+sudo dnf install pkgconfig libsecret-devel krb5-devel
+```
+
+The packaged application will be created in `packages/compass/dist/`. On Linux, this includes both a `.deb` package for installation and an unpacked directory that can be run directly.
 
 ## Publishing Packages
 

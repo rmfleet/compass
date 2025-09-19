@@ -202,7 +202,7 @@ function InteractivePopover<TriggerElement extends HTMLElement>({
               <IconButton
                 className={cx(closeButtonStyles, closeButtonClassName)}
                 data-testid="interactive-popover-close-button"
-                onClick={(evt) => {
+                onClick={(evt: React.MouseEvent<HTMLButtonElement>) => {
                   evt.stopPropagation();
                   onClose();
                 }}
